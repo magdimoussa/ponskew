@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skew People x People of Now — Social Media Strategy Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --orange: #E84A27;
+    --orange-light: #FF6B47;
+    --dark: #1A1A1A;
+    --darker: #111111;
+    --gray: #666666;
+    --light-gray: #999999;
+    --bg: #FAFAFA;
+    --white: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --section-alt: #F5F5F5;
+    --border: #E5E5E5;
+    --orange-glow: rgba(232, 74, 39, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--dark);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,26,26,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: transform .3s;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 2rem;
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--white); letter-spacing: 4px; text-decoration: none; }
+  .nav-links { display: flex; gap: 1.75rem; align-items: center; flex-wrap: wrap; }
+  .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.5px; transition: color .2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta { background: var(--orange); color: white !important; padding: 0.4rem 1.1rem; border-radius: 6px; font-weight: 600; }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-inner { padding: 0.75rem 1.25rem; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 40%, #1F1108 100%);
+    position: relative; overflow: hidden; padding: 6rem 2rem 4rem;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -30%; right: -15%; width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(232,74,39,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -20%; left: -10%; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,74,39,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
+  .hero-badge {
+    display: inline-block; padding: 0.4rem 1.2rem; border: 1px solid rgba(232,74,39,0.4);
+    border-radius: 50px; color: var(--orange); font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800; color: var(--white); line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero-sub {
+    font-size: 1.15rem; color: rgba(255,255,255,0.55); max-width: 640px; margin: 0 auto 2.5rem;
+    line-height: 1.8; font-weight: 300;
+  }
+  .hero-meta { display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem; }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-item .label { font-size: 0.7rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.3rem; }
+  .hero-meta-item .value { font-family: 'Space Grotesk'; font-size: 1rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 5rem 2rem; }
+  .section-alt { background: var(--section-alt); }
+  .section-dark { background: var(--darker); color: var(--white); }
+  .section-dark .section-body p { color: rgba(255,255,255,0.7); }
+  .section-dark .section-body li { color: rgba(255,255,255,0.7); }
+  .section-dark .section-body li strong { color: var(--orange-light); }
+  .section-dark .section-body strong { color: var(--white); }
+  .section-dark h3 { color: var(--white); }
+  .section-dark .section-subtitle { color: rgba(255,255,255,0.45); }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-num { font-family: 'Space Grotesk'; font-size: 0.75rem; font-weight: 600; color: var(--orange); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Space Grotesk'; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+  .section-subtitle { font-size: 1.05rem; color: var(--gray); margin-bottom: 2rem; font-weight: 400; }
+  .section-body p { margin-bottom: 1.25rem; color: #444; }
+  .section-body ul, .section-body ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+  .section-body li { margin-bottom: 0.6rem; color: #444; }
+  .section-body li strong { color: var(--dark); }
+  .section-body h3 { font-family: 'Space Grotesk'; font-size: 1.3rem; font-weight: 600; margin: 2rem 0 0.75rem; color: var(--dark); }
+  .section-body blockquote {
+    border-left: 3px solid var(--orange); padding: 1rem 1.5rem; margin: 1.5rem 0;
+    background: var(--orange-glow); border-radius: 0 8px 8px 0; font-style: italic; color: var(--gray);
+  }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.75rem; transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+  .card-num { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 800; color: var(--orange); opacity: 0.7; margin-bottom: 0.5rem; }
+  .card h4 { font-family: 'Space Grotesk'; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+  .card-tag { display: inline-block; font-size: 0.7rem; font-weight: 600; color: var(--orange); background: var(--orange-glow); padding: 0.2rem 0.6rem; border-radius: 4px; margin-top: 0.75rem; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead { background: var(--dark); }
+  thead th { color: var(--white); font-weight: 600; text-align: left; padding: 0.85rem 1rem; font-size: 0.8rem; letter-spacing: 0.5px; }
+  tbody td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); color: #444; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #FAFAFA; }
+  .highlight-cell { color: var(--orange); font-weight: 600; }
+  .total-row td { font-weight: 700; background: #F0F0F0; }
+
+  /* Dark-section tables */
+  .section-dark .table-wrap { border-color: rgba(255,255,255,0.1); }
+  .section-dark thead { background: rgba(232,74,39,0.2); }
+  .section-dark thead th { color: var(--orange-light); }
+  .section-dark tbody td { border-color: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); background: transparent; }
+  .section-dark tbody tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+  .section-dark tbody td strong { color: rgba(255,255,255,0.9); }
+  .section-dark .total-row td { background: rgba(232,74,39,0.1); color: rgba(255,255,255,0.9); }
+
+  /* ── KPI HIGHLIGHT ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+  .kpi-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.5rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .kpi-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--orange);
+  }
+  .kpi-value { font-family: 'Space Grotesk'; font-size: 1.6rem; font-weight: 700; color: var(--orange); }
+  .kpi-label { font-size: 0.78rem; color: var(--gray); margin-top: 0.3rem; }
+
+  /* ── PHASE TIMELINE ── */
+  .timeline { margin: 2rem 0; }
+  .timeline-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; position: relative; }
+  .timeline-marker {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--orange); display: flex; align-items: center; justify-content: center;
+    color: white; font-family: 'Space Grotesk'; font-weight: 700; font-size: 0.85rem;
+  }
+  .timeline-content { flex: 1; }
+  .timeline-content h4 { font-family: 'Space Grotesk'; font-weight: 700; margin-bottom: 0.25rem; }
+  .timeline-content .period { font-size: 0.8rem; color: var(--orange); font-weight: 600; margin-bottom: 0.4rem; }
+  .timeline-content p { font-size: 0.9rem; color: var(--gray); }
+  .timeline-item:not(:last-child)::before {
+    content: ''; position: absolute; left: 23px; top: 52px; bottom: -2rem;
+    width: 2px; background: var(--border);
+  }
+
+  /* ── INITIATIVE CARDS (special) ── */
+  .initiative-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 2rem; margin-bottom: 1.5rem; border-left: 4px solid var(--orange);
+  }
+  .initiative-card h4 { font-family: 'Space Grotesk'; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .initiative-card .concept { font-size: 0.9rem; color: var(--gray); margin-bottom: 0.75rem; }
+  .initiative-card .details { font-size: 0.88rem; color: #555; }
+  .initiative-card .freq { display: inline-block; background: var(--orange-glow); color: var(--orange); font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 4px; margin-top: 0.5rem; }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 50%, #1F1108 100%);
+    color: white; text-align: center; padding: 6rem 2rem;
+  }
+  .closing h2 { font-family: 'Space Grotesk'; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1.5rem; }
+  .closing p { color: rgba(255,255,255,0.6); max-width: 640px; margin: 0 auto 1rem; font-size: 1.05rem; line-height: 1.8; }
+  .closing .signature { margin-top: 3rem; }
+  .closing .sig-name { font-family: 'Space Grotesk'; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+  .closing .sig-role { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+  .closing .sig-email { color: var(--orange); text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block; }
+  .closing .tagline { font-family: 'Space Grotesk'; font-size: 1.1rem; font-weight: 600; letter-spacing: 3px; color: rgba(255,255,255,0.25); margin-top: 3rem; }
+
+  /* ── FOOTER ── */
+  .footer { background: #0A0A0A; color: rgba(255,255,255,0.3); text-align: center; padding: 1.5rem; font-size: 0.75rem; }
+
+  /* ── TOC ── */
+  .toc { margin: 2rem 0; }
+  .toc-item {
+    display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border); text-decoration: none; color: var(--dark);
+    transition: color .2s;
+  }
+  .toc-item:hover { color: var(--orange); }
+  .toc-item .toc-num { font-family: 'Space Grotesk'; font-weight: 700; color: var(--orange); min-width: 1.8rem; font-size: 0.85rem; }
+  .toc-item .toc-label { font-weight: 500; font-size: 0.95rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .section { padding: 3rem 1.25rem; }
+    .hero { padding: 5rem 1.25rem 3rem; }
+    .hero-meta { gap: 1.5rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline-item { flex-direction: column; gap: 0.75rem; }
+    .timeline-item::before { display: none; }
+  }
+
+  /* Divider */
+  .divider { width: 60px; height: 3px; background: var(--orange); margin: 1.5rem 0; border-radius: 2px; }
+
+  /* ── NETWORK ENGINE (Section 9) ── */
+  .engine-visual { position: relative; margin: 3rem 0; }
+  .engine-hub {
+    width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 2rem;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    color: white; font-family: 'Space Grotesk'; box-shadow: 0 0 60px rgba(232,74,39,0.25);
+    position: relative; z-index: 2;
+  }
+  .engine-hub .hub-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; }
+  .engine-hub .hub-value { font-size: 1.6rem; font-weight: 800; }
+  .tier-row { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .tier-card {
+    flex: 1; min-width: 260px; max-width: 340px; border-radius: 14px; padding: 1.75rem;
+    position: relative; overflow: hidden; transition: transform .25s, box-shadow .25s;
+  }
+  .tier-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .tier-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  }
+  .tier-1 { background: #FFF5F2; border: 1px solid #FFDDD4; }
+  .tier-1::before { background: linear-gradient(90deg, var(--orange), var(--orange-light)); }
+  .tier-2 { background: #FFF8F0; border: 1px solid #FFE8CC; }
+  .tier-2::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+  .tier-3 { background: #F0F9FF; border: 1px solid #BAE6FD; }
+  .tier-3::before { background: linear-gradient(90deg, #3B82F6, #60A5FA); }
+  .tier-card .tier-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .tier-card h4 { font-family: 'Space Grotesk'; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .tier-card .tier-count { font-family: 'Space Grotesk'; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .tier-1 .tier-count { color: var(--orange); }
+  .tier-2 .tier-count { color: #D97706; }
+  .tier-3 .tier-count { color: #2563EB; }
+  .tier-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+  .tier-card .tier-actions { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tier-card .tier-actions span {
+    font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 4px;
+    font-weight: 500;
+  }
+  .tier-1 .tier-actions span { background: #FFE4DE; color: #C2410C; }
+  .tier-2 .tier-actions span { background: #FEF3C7; color: #92400E; }
+  .tier-3 .tier-actions span { background: #DBEAFE; color: #1E40AF; }
+  .engine-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .engine-stat {
+    text-align: center; padding: 1.25rem; background: white; border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .engine-stat .stat-val { font-family: 'Space Grotesk'; font-size: 1.8rem; font-weight: 800; color: var(--orange); }
+  .engine-stat .stat-label { font-size: 0.75rem; color: var(--gray); margin-top: 0.2rem; }
+
+  /* ── AI SECTION 12 (cards on dark) ── */
+  .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+  .ai-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 1.5rem; position: relative; overflow: hidden;
+    transition: background .25s, border-color .25s;
+  }
+  .ai-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(232,74,39,0.3); }
+  .ai-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--orange); opacity: 0; transition: opacity .25s;
+  }
+  .ai-card:hover::before { opacity: 1; }
+  .ai-card .ai-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+  .ai-card h4 { font-family: 'Space Grotesk'; font-size: 0.95rem; font-weight: 600; color: var(--orange-light); margin-bottom: 0.4rem; }
+  .ai-card p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ── GOVERNANCE 18 (dynamic) ── */
+  .gov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .gov-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.25rem; display: flex; gap: 0.75rem; align-items: flex-start;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .gov-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.05); }
+  .gov-icon { flex-shrink: 0; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .gov-icon-orange { background: var(--orange-glow); }
+  .gov-card h4 { font-family: 'Space Grotesk'; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.2rem; color: var(--dark); }
+  .gov-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+
+  .report-timeline { display: flex; gap: 0; margin: 2rem 0; flex-wrap: wrap; }
+  .report-step {
+    flex: 1; min-width: 160px; padding: 1.25rem 1rem; position: relative;
+    background: var(--white); border: 1px solid var(--border);
+  }
+  .report-step:first-child { border-radius: 10px 0 0 10px; }
+  .report-step:last-child { border-radius: 0 10px 10px 0; }
+  .report-step:not(:last-child)::after {
+    content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
+    width: 0; height: 0; border-left: 8px solid var(--border);
+    border-top: 12px solid transparent; border-bottom: 12px solid transparent; z-index: 2;
+  }
+  .report-step .freq-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--orange); font-weight: 700; margin-bottom: 0.3rem; }
+  .report-step .freq-name { font-family: 'Space Grotesk'; font-size: 0.9rem; font-weight: 600; color: var(--dark); margin-bottom: 0.25rem; }
+  .report-step .freq-desc { font-size: 0.75rem; color: var(--gray); line-height: 1.4; }
+
+  .next-steps-flow { display: flex; flex-direction: column; gap: 0; margin: 2rem 0; }
+  .step-item {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem;
+    background: var(--white); border: 1px solid var(--border);
+    border-bottom: none; transition: background .2s;
+  }
+  .step-item:first-child { border-radius: 10px 10px 0 0; }
+  .step-item:last-child { border-radius: 0 0 10px 10px; border-bottom: 1px solid var(--border); }
+  .step-item:hover { background: var(--orange-glow); }
+  .step-num {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--orange); color: white; display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk'; font-weight: 700; font-size: 0.85rem;
+  }
+  .step-info { flex: 1; }
+  .step-info h4 { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+  .step-info p { font-size: 0.78rem; color: var(--gray); }
+  .step-time { font-family: 'Space Grotesk'; font-size: 0.8rem; font-weight: 600; color: var(--orange); white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .engine-stats { grid-template-columns: 1fr; }
+    .report-timeline { flex-direction: column; }
+    .report-step { border-radius: 0 !important; }
+    .report-step:first-child { border-radius: 10px 10px 0 0 !important; }
+    .report-step:last-child { border-radius: 0 0 10px 10px !important; }
+    .report-step::after { display: none; }
+    .tier-row { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">SKEW</a>
+    <div class="nav-links">
+      <a href="#executive-summary">Summary</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#initiatives">Initiatives</a>
+      <a href="#team">Team</a>
+      <a href="#financial">Financial</a>
+      <a href="#closing" class="nav-cta">Let's Talk</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Confidential Proposal</div>
+    <h1>Social Media Strategy for <span>People of Now</span></h1>
+    <p class="hero-sub">A movement-building playbook with 10 signature initiatives, a structured network activation engine, a full launch campaign, and AI-powered intelligence.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="label">Prepared by</div>
+        <div class="value">Skew People</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">For</div>
+        <div class="value">People of Now / EEA</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Duration</div>
+        <div class="value">12-Month Partnership</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Scope</div>
+        <div class="value">2 Channels (PoN + EEA)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section class="section" id="toc">
+  <div class="container">
+    <div class="section-num">Overview</div>
+    <h2 class="section-title">What's Inside</h2>
+    <div class="divider"></div>
+    <div class="toc">
+      <a class="toc-item" href="#executive-summary"><span class="toc-num">01</span><span class="toc-label">Executive Summary</span></a>
+      <a class="toc-item" href="#opportunity"><span class="toc-num">02</span><span class="toc-label">The Opportunity Gap</span></a>
+      <a class="toc-item" href="#we-know-you"><span class="toc-num">03</span><span class="toc-label">We Know You</span></a>
+      <a class="toc-item" href="#why-skew"><span class="toc-num">04</span><span class="toc-label">Why Skew People</span></a>
+      <a class="toc-item" href="#methodology"><span class="toc-num">05</span><span class="toc-label">Our Methodology</span></a>
+      <a class="toc-item" href="#understanding"><span class="toc-num">06</span><span class="toc-label">Understanding People of Now</span></a>
+      <a class="toc-item" href="#launch"><span class="toc-num">07</span><span class="toc-label">The PoN Launch Campaign</span></a>
+      <a class="toc-item" href="#initiatives"><span class="toc-num">08</span><span class="toc-label">10 Signature Content Initiatives</span></a>
+      <a class="toc-item" href="#network"><span class="toc-num">09</span><span class="toc-label">Network Activation Engine</span></a>
+      <a class="toc-item" href="#storytelling"><span class="toc-num">10</span><span class="toc-label">12-Month Storytelling Arc</span></a>
+      <a class="toc-item" href="#content-pillars"><span class="toc-num">11</span><span class="toc-label">Content Pillars & Platform Strategy</span></a>
+      <a class="toc-item" href="#ai-powered"><span class="toc-num">12</span><span class="toc-label">AI-Powered Social Media</span></a>
+      <a class="toc-item" href="#kpis"><span class="toc-num">13</span><span class="toc-label">KPI Commitments</span></a>
+      <a class="toc-item" href="#integrated"><span class="toc-num">14</span><span class="toc-label">Integrated Marketing</span></a>
+      <a class="toc-item" href="#team"><span class="toc-num">15</span><span class="toc-label">Dedicated Team Structure</span></a>
+      <a class="toc-item" href="#delivery"><span class="toc-num">16</span><span class="toc-label">How We Deliver</span></a>
+      <a class="toc-item" href="#financial"><span class="toc-num">17</span><span class="toc-label">Financial Proposal</span></a>
+      <a class="toc-item" href="#governance"><span class="toc-num">18</span><span class="toc-label">Governance, Reporting & Terms</span></a>
+      <a class="toc-item" href="#closing"><span class="toc-num">19</span><span class="toc-label">Let's Build This Together</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 EXECUTIVE SUMMARY -->
+<section class="section section-alt" id="executive-summary">
+  <div class="container">
+    <div class="section-num">Section 01</div>
+    <h2 class="section-title">Executive Summary</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>People of Now represents a once-in-a-decade brand evolution: Egypt Entrepreneurs Awards transforming from an annual ceremony into a year-round movement that positions Egypt's entrepreneurship ecosystem on the global stage.</p>
+      <p>This proposal presents Skew People's comprehensive social media strategy for both the People of Now (PoN) and Egypt Entrepreneurs Awards (EEA) digital channels. We're not proposing a content calendar. We're proposing a movement-building engine powered by 10 signature content initiatives, a structured network activation system, and AI-powered intelligence through our People of Data partnership.</p>
+      <p>Our approach is built on a simple belief: the best social media strategies don't just post content — they build communities, create cultural moments, and make brands impossible to ignore.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-value">10</div><div class="kpi-label">Signature Initiatives</div></div>
+      <div class="kpi-card"><div class="kpi-value">2</div><div class="kpi-label">Channels Managed</div></div>
+      <div class="kpi-card"><div class="kpi-value">12</div><div class="kpi-label">Month Partnership</div></div>
+      <div class="kpi-card"><div class="kpi-value">9</div><div class="kpi-label">Dedicated Team Members</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 OPPORTUNITY GAP -->
+<section class="section" id="opportunity">
+  <div class="container">
+    <div class="section-num">Section 02</div>
+    <h2 class="section-title">The Opportunity Gap</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>EEA has been Egypt's flagship entrepreneurship awards for nearly a decade. But the social media presence hasn't matched the brand's ambition. The rebrand to People of Now is the perfect moment to fix that.</p>
+
+      <h3>What We See</h3>
+      <ul>
+        <li><strong>Inconsistent posting cadence:</strong> Long gaps between content followed by event-driven bursts. No sustained conversation.</li>
+        <li><strong>Underutilized story potential:</strong> EEA has access to hundreds of founders, mentors, investors, and corporate partners. Their stories are barely being told.</li>
+        <li><strong>No data-driven content strategy:</strong> Content decisions are based on instinct, not intelligence. No A/B testing, no performance optimization, no audience segmentation.</li>
+        <li><strong>Missing ecosystem positioning:</strong> PoN should own the conversation about Egyptian entrepreneurship. Currently, that space is fragmented across Startup Scene, Wamda, and individual founders.</li>
+        <li><strong>Zero network activation:</strong> EEA winners, mentors, judges, and partners are a massive untapped distribution network. Nobody is coordinating them.</li>
+      </ul>
+
+      <blockquote>The rebrand from EEA to People of Now isn't just a name change. It's a strategic shift from "awards ceremony" to "movement." The social media strategy should reflect that ambition.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 03 WE KNOW YOU -->
+<section class="section section-alt" id="we-know-you">
+  <div class="container">
+    <div class="section-num">Section 03</div>
+    <h2 class="section-title">We Know You</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>We didn't just read the TOR. We've been living in this ecosystem. Here's what we understand about People of Now that most agencies would miss:</p>
+      <ul>
+        <li><strong>Dual brand architecture:</strong> PoN is the master brand (year-round); EEA is the flagship event (seasonal). Both need distinct but connected social strategies.</li>
+        <li><strong>The ecosystem network:</strong> 400+ alumni founders, 100+ mentors, corporate partners (Tatweer Misr, EGBANK, Orange, PepsiCo), university networks. This isn't just an audience — it's a distribution engine.</li>
+        <li><strong>Content goldmine:</strong> Founder journeys, startup pivots, mentor wisdom, ecosystem data — PoN sits on stories that most brands would kill for. The challenge isn't finding content — it's producing it at the quality and cadence the brand deserves.</li>
+        <li><strong>Arabic-first, bilingual reality:</strong> The ecosystem operates bilingually. Content strategy must respect both audiences without feeling like a translation.</li>
+        <li><strong>Tatweer Misr as title sponsor:</strong> Integration of sponsor visibility must be organic and value-adding, never forced.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WHY SKEW -->
+<section class="section section-dark" id="why-skew">
+  <div class="container">
+    <div class="section-num">Section 04</div>
+    <h2 class="section-title">Why Skew People</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>We're not a traditional agency. We're a creative company built by someone who lives in this ecosystem.</p>
+
+      <div class="card-grid">
+        <div class="card" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08);">
+          <h4 style="color: var(--orange);">Ecosystem Native</h4>
+          <p style="color: rgba(255,255,255,0.6);">Magdi Moussa (Forbes 30 Under 30) has been embedded in Egypt's startup ecosystem for years. We don't need a discovery phase to understand your world.</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08);">
+          <h4 style="color: var(--orange);">People of Data</h4>
+          <p style="color: rgba(255,255,255,0.6);">Through our co-founded People of Data community, we bring AI and data intelligence that no traditional agency can match.</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08);">
+          <h4 style="color: var(--orange);">Movement Builders</h4>
+          <p style="color: rgba(255,255,255,0.6);">We don't manage social media. We build movements. Our approach creates cultural moments, not just content calendars.</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08);">
+          <h4 style="color: var(--orange);">Dedicated Team</h4>
+          <p style="color: rgba(255,255,255,0.6);">9 team members dedicated to PoN and EEA — not shared across 15 clients. Your team works as an extension of yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 METHODOLOGY -->
+<section class="section" id="methodology">
+  <div class="container">
+    <div class="section-num">Section 05</div>
+    <h2 class="section-title">Our Methodology</h2>
+    <p class="section-subtitle">The Skew Social Blueprint</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>Every great social media presence is built on a system, not a series of random posts. Our methodology has four layers that work together to create sustained momentum:</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h4>Signature Initiatives</h4>
+          <p>10 recurring content formats that become "appointment viewing" for the audience. Each initiative serves a strategic purpose and builds its own audience segment.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h4>Network Activation</h4>
+          <p>An engine that turns PoN's ecosystem into a content army. Alumni, mentors, partners, and fans become amplifiers — creating and distributing content.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h4>AI Intelligence</h4>
+          <p>People of Data integration that predicts performance, optimizes timing, tracks sentiment, and generates the monthly Now Index report.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">04</div>
+          <h4>Integrated Amplification</h4>
+          <p>Social media doesn't exist in a vacuum. PR, events, email, podcasts, and partner channels all feed into and amplify the social strategy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 UNDERSTANDING PON -->
+<section class="section section-alt" id="understanding">
+  <div class="container">
+    <div class="section-num">Section 06</div>
+    <h2 class="section-title">Understanding People of Now</h2>
+    <p class="section-subtitle">Brand Architecture & Audience Mapping</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <h3>Dual Channel Strategy</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dimension</th><th>People of Now (PoN)</th><th>Egypt Entrepreneurs Awards (EEA)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Role</strong></td><td>Master brand. Year-round ecosystem platform.</td><td>Flagship event. Annual awards ceremony.</td></tr>
+            <tr><td><strong>Voice</strong></td><td>Visionary, community-first, data-informed</td><td>Celebratory, achievement-focused, aspirational</td></tr>
+            <tr><td><strong>Content</strong></td><td>Daily: Founder stories, ecosystem intelligence, community moments</td><td>Seasonal: Applications, judging, ceremony, winners</td></tr>
+            <tr><td><strong>Audience</strong></td><td>Founders, investors, ecosystem players, aspiring entrepreneurs</td><td>Applicants, sponsors, media, general public</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Primary Audiences</h3>
+      <ul>
+        <li><strong>Active Founders (Core):</strong> Running startups, seeking visibility, funding, and connections. Want practical value and community belonging.</li>
+        <li><strong>Aspiring Entrepreneurs:</strong> University students, early-career professionals exploring entrepreneurship. Want inspiration and pathways.</li>
+        <li><strong>Ecosystem Players:</strong> Investors, mentors, corporate partners, accelerators. Want deal flow, insights, and positioning.</li>
+        <li><strong>General Public:</strong> Egypt's broader audience curious about innovation and success stories. Want inspiring, shareable content.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 07 LAUNCH CAMPAIGN -->
+<section class="section section-dark" id="launch">
+  <div class="container">
+    <div class="section-num">Section 07</div>
+    <h2 class="section-title">The PoN Launch Campaign</h2>
+    <p class="section-subtitle" style="color: rgba(255,255,255,0.45);">6 Weeks to Announce a Movement</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>The rebrand from EEA to People of Now isn't an update — it's a statement. The launch campaign must match that energy.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker">1</div>
+          <div class="timeline-content">
+            <div class="period">Week 1-2: The Blackout</div>
+            <h4>Tease Phase</h4>
+            <p>Cryptic posts, blacked-out profiles, countdowns. Influencer seeding with "Something is changing" messaging. Build anticipation before any reveal.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">2</div>
+          <div class="timeline-content">
+            <div class="period">Week 3: The Reveal</div>
+            <h4>Hero Launch Film</h4>
+            <p>60-90 second brand film. Cross-platform launch with #PeopleOfNow and #IAmNow. Media embargo lifts. Partner amplification kicks in simultaneously.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">3</div>
+          <div class="timeline-content">
+            <div class="period">Week 3-4: #IAmNow</div>
+            <h4>Community Campaign</h4>
+            <p>Alumni founders share their "I Am Now" story. UGC engine activates. This is where the network activation strategy debuts at scale.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">4</div>
+          <div class="timeline-content">
+            <div class="period">Week 5-6: Sustain</div>
+            <h4>Content Engine Begins</h4>
+            <p>Transition from launch buzz to ongoing content rhythm. First signature initiatives go live. The movement has begun.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 TEN INITIATIVES -->
+<section class="section" id="initiatives">
+  <div class="container">
+    <div class="section-num">Section 08</div>
+    <h2 class="section-title">10 Signature Content Initiatives</h2>
+    <p class="section-subtitle">Recurring formats that become appointment viewing</p>
+    <div class="divider"></div>
+
+    <div class="initiative-card">
+      <h4>1. The 1% Conversations</h4>
+      <div class="concept">Long-form video series featuring Egypt's top founders, investors, and ecosystem leaders in raw, unfiltered conversations.</div>
+      <div class="details">Not polished interviews — real conversations about failure, pivots, funding, and the messy reality of building in Egypt. Think "Diary of a CEO" meets Egyptian startup culture.</div>
+      <div class="freq">Monthly &middot; 12 episodes/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>2. 72 Hours</h4>
+      <div class="concept">Documentary mini-series following a startup founder for 72 consecutive hours.</div>
+      <div class="details">Raw, immersive content showing the real daily life of building a company in Egypt. Early mornings, late nights, team conflicts, investor meetings — all captured.</div>
+      <div class="freq">Quarterly &middot; 4 mini-docs/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>3. The Now Index</h4>
+      <div class="concept">Monthly data-driven report on the state of Egypt's entrepreneurship ecosystem.</div>
+      <div class="details">Produced with People of Data. Covers funding trends, sector analysis, hiring patterns, sentiment tracking. Positions PoN as the data authority on Egyptian startups.</div>
+      <div class="freq">Monthly &middot; 12 reports/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>4. Founder x Founder</h4>
+      <div class="concept">Paired conversations between two founders who've never met but should have.</div>
+      <div class="details">A FinTech founder meets a HealthTech founder. An EEA 2019 winner talks to a 2024 finalist. Cross-pollination of ideas and networks captured on camera.</div>
+      <div class="freq">Bi-weekly &middot; 24 conversations/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>5. Mentor in a Minute</h4>
+      <div class="concept">60-second vertical video clips of mentors answering one specific startup question.</div>
+      <div class="details">Quick, actionable, highly shareable. Batch-filmed in sessions of 10-15 clips. Perfect for Reels, TikTok, and Stories. Builds the mentor brand while positioning PoN as a knowledge hub.</div>
+      <div class="freq">2-3x/week &middot; 100+ clips/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>6. The Ripple Map</h4>
+      <div class="concept">Visual storytelling that maps the ripple effect of one EEA winner across the ecosystem.</div>
+      <div class="details">How one startup created jobs, inspired other founders, attracted investment, and impacted communities. Animated infographics and case study content.</div>
+      <div class="freq">Quarterly &middot; 4 impact stories/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>7. Now is Data</h4>
+      <div class="concept">Deep-dive data analyses in partnership with People of Data.</div>
+      <div class="details">Bi-monthly feature pieces using AI-gathered data to reveal insights about the ecosystem that nobody else has. Think "The Economist" meets Egyptian startups.</div>
+      <div class="freq">Bi-monthly &middot; 6 deep analyses/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>8. Now is Tomorrow</h4>
+      <div class="concept">University and incubator outreach content series.</div>
+      <div class="details">Content partnerships with AUC V-Lab, GUC Entrepreneurs Society, AAST Innovation Hub, Flat6Labs, and Algebra Ventures. Weekly campus-focused content plus quarterly campus events.</div>
+      <div class="freq">Weekly + quarterly events &middot; 48 pieces + 4 events/year</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>9. From Zero to EEA</h4>
+      <div class="concept">Always-on content framework for the EEA channel documenting the full applicant journey.</div>
+      <div class="details">From application tips to finalist preparation to ceremony night. Year-round EEA content that builds anticipation and drives applications. UGC campaigns from past winners sharing their journeys.</div>
+      <div class="freq">Always-on &middot; EEA channel backbone + UGC</div>
+    </div>
+
+    <div class="initiative-card">
+      <h4>10. Sawad El Sawad</h4>
+      <div class="concept">Monthly curated gathering of ecosystem players — a salon-style event designed as a content engine.</div>
+      <div class="details">Intimate dinner/roundtable conversations with founders, investors, and corporate leaders. Content captured includes: short-form clips, quote cards, full articles, and behind-the-scenes Stories.</div>
+      <div class="freq">Monthly &middot; 12 events + 96 clips + 12 articles/year</div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 NETWORK ACTIVATION -->
+<section class="section section-alt" id="network">
+  <div class="container">
+    <div class="section-num">Section 09</div>
+    <h2 class="section-title">Network Activation Engine</h2>
+    <p class="section-subtitle">The Ambassador Engine</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>Most brands post and pray. We build an engine. The Ambassador Engine turns PoN's existing ecosystem — alumni, mentors, judges, partners, and fans — into a structured content distribution network.</p>
+
+      <div class="engine-visual">
+        <div class="engine-hub">
+          <div class="hub-label">PoN Brand</div>
+          <div class="hub-value">HUB</div>
+        </div>
+
+        <div class="tier-row">
+          <div class="tier-card tier-1">
+            <div class="tier-icon">&#9733;</div>
+            <h4>Tier 1: Inner Circle</h4>
+            <div class="tier-count">20-30 people</div>
+            <p>EEA winners, top mentors, corporate leaders. Pre-produced content kits, talking points, and exclusive early access.</p>
+            <div class="tier-actions">
+              <span>Content kits</span><span>Monthly cadence</span><span>1:1 coordination</span>
+            </div>
+          </div>
+          <div class="tier-card tier-2">
+            <div class="tier-icon">&#9734;</div>
+            <h4>Tier 2: Ecosystem Contributors</h4>
+            <div class="tier-count">100+ people</div>
+            <p>Alumni founders, mentors, and active community members. Branded templates, hashtag prompts, and event invitations.</p>
+            <div class="tier-actions">
+              <span>Templates</span><span>Bi-weekly prompts</span><span>WhatsApp group</span>
+            </div>
+          </div>
+          <div class="tier-card tier-3">
+            <div class="tier-icon">&#9788;</div>
+            <h4>Tier 3: Community</h4>
+            <div class="tier-count">1,000+ people</div>
+            <p>Broader audience who engage with PoN content. UGC campaigns, hashtag movements (#IAmNow), and community challenges.</p>
+            <div class="tier-actions">
+              <span>#IAmNow</span><span>UGC campaigns</span><span>Always-on</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="engine-stats">
+          <div class="engine-stat">
+            <div class="stat-val">50+</div>
+            <div class="stat-label">Active amplifiers by Month 3</div>
+          </div>
+          <div class="engine-stat">
+            <div class="stat-val">3x</div>
+            <div class="stat-label">Reach multiplier vs. brand-only</div>
+          </div>
+          <div class="engine-stat">
+            <div class="stat-val">0</div>
+            <div class="stat-label">Additional ad spend required</div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote>We coordinate; they amplify. This scales reach without scaling cost.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 10 STORYTELLING ARC -->
+<section class="section" id="storytelling">
+  <div class="container">
+    <div class="section-num">Section 10</div>
+    <h2 class="section-title">12-Month Storytelling Arc</h2>
+    <p class="section-subtitle">Four acts, four quarters, one narrative</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Act</th><th>Period</th><th>Theme</th><th>Key Content</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ACT 1: IGNITE</strong></td><td>Apr - Jun</td><td>The Awakening</td><td>PoN Launch Campaign, #IAmNow, first initiatives go live, ecosystem awakening content</td></tr>
+            <tr><td><strong>ACT 2: BUILD</strong></td><td>Jul - Sep</td><td>The Engine</td><td>All 10 initiatives running, EEA applications open, founder stories surge, summer of content</td></tr>
+            <tr><td><strong>ACT 3: PEAK</strong></td><td>Oct - Dec</td><td>The Moment</td><td>EEA ceremony, peak campaign mode, winner content surge, year-end storytelling</td></tr>
+            <tr><td><strong>ACT 4: GROW</strong></td><td>Jan - Mar</td><td>The Expansion</td><td>Data-Ready Founders program, regional expansion teasers, Year 1 impact report</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CONTENT PILLARS -->
+<section class="section section-alt" id="content-pillars">
+  <div class="container">
+    <div class="section-num">Section 11</div>
+    <h2 class="section-title">Content Pillars & Platform Strategy</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <h3>PoN: 5 Content Pillars</h3>
+      <ul>
+        <li><strong>Founder Stories (30%)</strong> — Deep-dive profiles, video shorts, journey narratives. Human stories powered by the 7 initiatives.</li>
+        <li><strong>Ecosystem Intelligence (25%)</strong> — Now Index, Now is Data, funding trends. Positions PoN as the authority.</li>
+        <li><strong>Community Moments (20%)</strong> — Events, roundtables, behind-the-scenes, meetups. The living, breathing community.</li>
+        <li><strong>Partner Spotlight (15%)</strong> — Sponsor visibility with authentic storytelling, not logos. Co-created content.</li>
+        <li><strong>Thought Leadership (10%)</strong> — Quotes, opinion pieces, commentary from PoN and ecosystem voices.</li>
+      </ul>
+
+      <h3>Platform-Specific Approach</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Role</th><th>Content Priority</th><th>Language</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Instagram</strong></td><td>PRIMARY: Visual storytelling hub</td><td>Reels, carousels, Stories, feed posts for all initiatives</td><td>AR/EN alternating</td></tr>
+            <tr><td><strong>LinkedIn</strong></td><td>GROWTH: Professional authority</td><td>Long-form articles, Now Index, 1% Conversations</td><td>EN primary, AR accent</td></tr>
+            <tr><td><strong>TikTok</strong></td><td>INNOVATION: Next-gen reach</td><td>Mentor in a Minute, founder shorts, trend-jacking</td><td>AR primary, EN subs</td></tr>
+            <tr><td><strong>Facebook</strong></td><td>REACH: Broad community</td><td>Event promotion, community engagement, highlights</td><td>AR/EN</td></tr>
+            <tr><td><strong>X/Twitter</strong></td><td>REAL-TIME: Conversations</td><td>Live event threads, ecosystem commentary</td><td>Bilingual</td></tr>
+            <tr><td><strong>YouTube</strong></td><td>DEPTH: Long-form home</td><td>1% Conversations full episodes, 72 Hours docs, hero films</td><td>AR/EN</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Monthly Content Output</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Content Type</th><th>PoN Monthly</th><th>EEA Standard</th><th>EEA Peak</th></tr></thead>
+          <tbody>
+            <tr><td>Static Posts</td><td>8</td><td>4</td><td>12</td></tr>
+            <tr><td>Carousels</td><td>4</td><td>2</td><td>6</td></tr>
+            <tr><td>Reels/Short Video</td><td>8</td><td>2</td><td>10</td></tr>
+            <tr><td>Stories</td><td>40+</td><td>15</td><td>60+</td></tr>
+            <tr><td>Long-Form Video</td><td>2</td><td>-</td><td>2</td></tr>
+            <tr><td>Data Visualizations</td><td>4</td><td>-</td><td>2</td></tr>
+            <tr class="total-row"><td><strong>Total Posts</strong></td><td><strong>24+</strong></td><td><strong>8</strong></td><td><strong>32+</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 AI-POWERED -->
+<section class="section section-dark" id="ai-powered">
+  <div class="container">
+    <div class="section-num">Section 12</div>
+    <h2 class="section-title">AI-Powered Social Media</h2>
+    <p class="section-subtitle">People of Data Integration</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>This is our unfair advantage. Through Magdi Moussa's co-founded People of Data community, we bring AI and data intelligence that no traditional agency can match:</p>
+
+      <div class="ai-grid">
+        <div class="ai-card">
+          <div class="ai-icon">&#128202;</div>
+          <h4>Content Performance Prediction</h4>
+          <p>AI models predict which content types and topics will perform best before we publish.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">&#9200;</div>
+          <h4>Optimal Posting Intelligence</h4>
+          <p>Real-time analysis of audience behavior for maximum engagement windows.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">&#128172;</div>
+          <h4>Sentiment Tracking</h4>
+          <p>AI monitors conversations about PoN, EEA, and the ecosystem to surface opportunities and flag risks.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">&#127919;</div>
+          <h4>Competitor Benchmarking</h4>
+          <p>Automated tracking of competitor platforms to identify content gaps.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">&#128200;</div>
+          <h4>Monthly AI Insight Reports</h4>
+          <p>Not just what happened, but why, and what to do next.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">&#128101;</div>
+          <h4>Audience Intelligence</h4>
+          <p>Behavioral segmentation (not just demographics) for hyper-targeted content.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">&#128218;</div>
+          <h4>Now Index Production</h4>
+          <p>AI-assisted data gathering and visualization for the monthly ecosystem report.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 KPIs -->
+<section class="section" id="kpis">
+  <div class="container">
+    <div class="section-num">Section 13</div>
+    <h2 class="section-title">KPI Commitments</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>KPI</th><th>TOR Requirement</th><th>Our Commitment</th></tr></thead>
+          <tbody>
+            <tr><td>Startup Applications via Digital</td><td>500 minimum</td><td class="highlight-cell">750+ target</td></tr>
+            <tr><td>Organic Follower Growth</td><td>50% minimum</td><td class="highlight-cell">75%+ target</td></tr>
+            <tr><td>Average Engagement Rate</td><td>Sustained</td><td class="highlight-cell">4%+ across platforms</td></tr>
+            <tr><td>Response Time</td><td>12 hours max</td><td class="highlight-cell">Under 6 hours</td></tr>
+            <tr><td>Content Delivery</td><td>Monthly</td><td class="highlight-cell">100% on-time</td></tr>
+            <tr><td>Brand Consistency</td><td>Per guidelines</td><td class="highlight-cell">95%+ (quarterly audit)</td></tr>
+            <tr><td>Monthly Organic Reach</td><td>Not specified</td><td class="highlight-cell">1M+ (with network activation)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 INTEGRATED MARKETING -->
+<section class="section section-alt" id="integrated">
+  <div class="container">
+    <div class="section-num">Section 14</div>
+    <h2 class="section-title">Integrated Marketing</h2>
+    <p class="section-subtitle">Beyond Social Media</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>Social media is the engine, but the movement extends beyond the feed. Here's how we integrate social with other channels to create a 360-degree ecosystem presence:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Channel</th><th>Integration with Social</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PR & Media</strong></td><td>Every social campaign has a parallel press push. Now Index findings get pitched to Startup Scene, Wamda, TechCabal, Enterprise.</td><td>Credibility multiplier. Media citations drive organic search and backlinks.</td></tr>
+            <tr><td><strong>Events & IRL</strong></td><td>PoN Roundtables, launch events, Tier 1 dinners. All designed as content opportunities with pre/during/post coverage.</td><td>Physical moments create emotional peaks that translate into the highest-performing social content.</td></tr>
+            <tr><td><strong>Email & Newsletter</strong></td><td>Monthly "Now Digest" email summarizing key social content, Now Index highlights, and upcoming events.</td><td>Captures audience in owned channel. 30%+ open rate target.</td></tr>
+            <tr><td><strong>Podcast Network</strong></td><td>"The 1% Conversations" distributed as audio podcast (Apple, Spotify). Social clips drive listeners.</td><td>New audience channel. 60-minute attention spans. Builds deep brand relationship.</td></tr>
+            <tr><td><strong>LinkedIn Thought Leadership</strong></td><td>Ghost-written articles for PoN leadership and key ecosystem voices.</td><td>B2B credibility. Investor/corporate audience. LinkedIn rewards personal posts over brand pages.</td></tr>
+            <tr><td><strong>Partner Co-Marketing</strong></td><td>Pre-produced content kits for sponsors (Tatweer Misr, EGBANK, Orange, PepsiCo). Partners share from their larger platforms.</td><td>Free distribution through partner channels. Some have 500K+ followers. Massive reach multiplier.</td></tr>
+            <tr><td><strong>University Outreach</strong></td><td>"Now is Tomorrow" campus events and content partnerships with AUC V-Lab, GUC, AAST, Flat6Labs, Algebra Ventures.</td><td>Next-gen pipeline. 3.5M+ university students reached. Virality engine.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote>Every piece of content should exist in a web of cross-channel amplification where social drives events, events drive PR, PR drives social, and the network amplifies everything.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 15 TEAM -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-num">Section 15</div>
+    <h2 class="section-title">Dedicated Team Structure</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Responsibility</th><th>Allocation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Magdi Moussa, Creative Director</strong></td><td>Strategic oversight, creative direction, key client relationship</td><td>Strategic</td></tr>
+            <tr><td><strong>Senior Account Manager</strong></td><td>Primary contact, coordination with PoN Director, content approvals</td><td>Full-time</td></tr>
+            <tr><td><strong>Content Strategist</strong></td><td>Editorial calendar, initiative production, campaign planning</td><td>Full-time</td></tr>
+            <tr><td><strong>Senior Graphic Designer</strong></td><td>Visual content, social templates, data visualization, brand consistency</td><td>Full-time</td></tr>
+            <tr><td><strong>Motion Designer / Video Editor</strong></td><td>Reels, 1% Conversations editing, 72 Hours docs, animations</td><td>Full-time</td></tr>
+            <tr><td><strong>Copywriter (Bilingual)</strong></td><td>Arabic & English content, captions, scripts, LinkedIn articles</td><td>Full-time</td></tr>
+            <tr><td><strong>Community Manager</strong></td><td>Daily engagement, DMs, comments, ambassador coordination</td><td>Full-time</td></tr>
+            <tr><td><strong>Data Analyst (People of Data)</strong></td><td>Now Index production, AI reports, performance analysis, optimization</td><td>Part-time</td></tr>
+            <tr><td><strong>Videographer/Photographer</strong></td><td>Monthly shoots, event coverage, 72 Hours production</td><td>Project-based</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 HOW WE DELIVER -->
+<section class="section section-alt" id="delivery">
+  <div class="container">
+    <div class="section-num">Section 16</div>
+    <h2 class="section-title">How We Deliver</h2>
+    <p class="section-subtitle">Phased Rollout & Scalability Plan</p>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>We've presented 10 signature initiatives, a launch campaign, and a network activation engine. A fair question: can you really deliver all of this? The answer is yes, because we don't launch everything at once. We phase it strategically.</p>
+
+      <div class="timeline" style="margin-top: 2rem;">
+        <div class="timeline-item">
+          <div class="timeline-marker">F</div>
+          <div class="timeline-content">
+            <div class="period">Month 1-2 (Apr-May)</div>
+            <h4>FOUNDATION</h4>
+            <p>Onboarding & strategy. PoN Launch Campaign. Daily channel management. Mentor in a Minute. Building: Ambassador Engine setup, content systems & workflows, brand guidelines alignment.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">A</div>
+          <div class="timeline-content">
+            <div class="period">Month 3-4 (Jun-Jul)</div>
+            <h4>ACTIVATE</h4>
+            <p>+ The 1% Conversations + Now Index + Now is Data + Sawad El Sawad #1 + Now is Tomorrow. Building: Initiatives refined, Founder x Founder pilot, TikTok channel prep.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">S</div>
+          <div class="timeline-content">
+            <div class="period">Month 5-8 (Aug-Nov)</div>
+            <h4>SCALE</h4>
+            <p>+ Founder x Founder + 72 Hours + The Ripple Map + From Zero to EEA (peak). All 10 initiatives running. Full EEA campaign mode. Peak season content surge.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">O</div>
+          <div class="timeline-content">
+            <div class="period">Month 9-12 (Dec-Mar)</div>
+            <h4>OPTIMIZE</h4>
+            <p>All initiatives at full cadence. Data-Ready Founders program. Regional expansion content. Year 1 impact report. Strategy review & Year 2 plan.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>How We Scale Without Breaking</h3>
+      <ul>
+        <li><strong>Content Systems, Not Content Chaos:</strong> In Month 1, we build repeatable systems: templates, approval workflows, content banks, and scheduling tools.</li>
+        <li><strong>Initiative-Specific Production Sprints:</strong> Initiatives like 72 Hours and Sawad El Sawad are event-based. One production day = one month of content.</li>
+        <li><strong>The Network Does the Work:</strong> By Month 3, the Ambassador Engine means 50+ people are creating and sharing content for PoN.</li>
+        <li><strong>AI Multiplies the Team:</strong> People of Data tools handle analytics, reporting, trend tracking, and content optimization that would otherwise require 2-3 additional team members.</li>
+        <li><strong>Quarterly Calibration:</strong> Every quarter we review what's working and what's not. This is a living strategy, not a rigid plan.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 FINANCIAL -->
+<section class="section section-alt" id="financial">
+  <div class="container">
+    <div class="section-num">Section 17</div>
+    <h2 class="section-title">Financial Proposal</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>Our pricing is structured as a <strong>fixed monthly retainer</strong> covering strategy, account management, core content production, and community management. Production for signature initiatives (video series, events, special campaigns) is quoted separately based on the strategic direction we agree on together.</p>
+
+      <h3>Part A: Fixed Monthly Retainer</h3>
+      <p>This covers the foundational work that runs every month regardless of which initiatives are active:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Details</th><th>Monthly (EGP)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Strategy & Account Management</strong></td><td>Dedicated account manager, content strategy, editorial calendar, bi-weekly calls, quarterly reviews</td><td>Included</td></tr>
+            <tr><td><strong>Content Creation & Publishing</strong></td><td>20+ PoN posts/month + 8-30 EEA posts/month. Static, carousel, stories. Bilingual copywriting. Design.</td><td>Included</td></tr>
+            <tr><td><strong>Community Management</strong></td><td>Daily engagement on both channels. DMs, comments, mentions. Response under 6 hours. Ambassador coordination.</td><td>Included</td></tr>
+            <tr><td><strong>AI-Powered Reporting</strong></td><td>Monthly performance report with People of Data AI insights. Weekly dashboard. Quarterly deep-dive.</td><td>Included</td></tr>
+            <tr><td><strong>Network Activation</strong></td><td>Ambassador Engine management: onboarding, coordination, WhatsApp group, content kits for Tier 1 & 2.</td><td>Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 1.5rem;">
+        <table>
+          <thead><tr><th>Item</th><th>Months</th><th>Rate (EGP)</th><th>Total (EGP)</th></tr></thead>
+          <tbody>
+            <tr><td>Standard Months (Apr-Jul, Dec-Mar)</td><td>8</td><td>110,000/mo</td><td>880,000</td></tr>
+            <tr><td>Peak Campaign Months (Aug-Nov)</td><td>4</td><td>150,000/mo</td><td>600,000</td></tr>
+            <tr><td>Strategy & Onboarding (one-time)</td><td>1</td><td>200,000</td><td>200,000</td></tr>
+            <tr class="total-row"><td><strong>Annual Retainer Total</strong></td><td></td><td></td><td class="highlight-cell" style="font-size:1rem;">EGP 1,680,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Part B: Initiative Production (Quoted Separately)</h3>
+      <p>The 10 signature initiatives represent our creative vision. Actual production scope, format, and budget will be defined collaboratively during onboarding and refined quarterly.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Initiative</th><th>Production Scope</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PoN Launch Campaign</strong></td><td>Hero film, teaser content, #IAmNow campaign, partner kits, 6-week rollout</td></tr>
+            <tr><td><strong>The 1% Conversations</strong></td><td>Monthly: filming, editing, clips, quote cards (per episode)</td></tr>
+            <tr><td><strong>72 Hours</strong></td><td>Quarterly: 2-3 day embed, filming, mini-doc edit, clips (per edition)</td></tr>
+            <tr><td><strong>The Now Index</strong></td><td>Monthly: data gathering (People of Data), design, carousel, article</td></tr>
+            <tr><td><strong>Founder x Founder</strong></td><td>Bi-weekly: filming, editing, clips (per episode)</td></tr>
+            <tr><td><strong>Mentor in a Minute</strong></td><td>Batch filming sessions (10-15 clips per session)</td></tr>
+            <tr><td><strong>The Ripple Map</strong></td><td>Quarterly: research, animation, infographic, case study (per edition)</td></tr>
+            <tr><td><strong>Now is Data</strong></td><td>Bi-monthly: joint production with People of Data</td></tr>
+            <tr><td><strong>Now is Tomorrow</strong></td><td>Weekly content + quarterly campus events (per event)</td></tr>
+            <tr><td><strong>From Zero to EEA</strong></td><td>Always-on EEA content framework (included in channel management)</td></tr>
+            <tr><td><strong>Sawad El Sawad</strong></td><td>Monthly: venue, filming, editing, clips, article (per edition)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Integrated Partnership Discount</h3>
+      <div style="background: linear-gradient(135deg, #1A1A1A, #2A1A10); border-radius: 12px; padding: 2rem; margin: 1.5rem 0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; text-align: center;">
+          <div>
+            <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 0.3rem;">Standalone Retainer</div>
+            <div style="font-family: 'Space Grotesk'; font-size: 1.4rem; font-weight: 700; color: rgba(255,255,255,0.6); text-decoration: line-through;">EGP 1,680,000</div>
+          </div>
+          <div>
+            <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 0.3rem;">Bundled Price</div>
+            <div style="font-family: 'Space Grotesk'; font-size: 1.6rem; font-weight: 800; color: #E84A27;">EGP 1,580,000</div>
+          </div>
+          <div>
+            <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 0.3rem;">You Save</div>
+            <div style="font-family: 'Space Grotesk'; font-size: 1.4rem; font-weight: 700; color: #4ADE80;">EGP 100,000</div>
+          </div>
+          <div>
+            <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 0.3rem;">Effective Monthly</div>
+            <div style="font-family: 'Space Grotesk'; font-size: 1.4rem; font-weight: 700; color: rgba(255,255,255,0.85);">EGP 131,667</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--gray); margin-top: 1.5rem;">Payment: Strategy & onboarding fee (EGP 200,000) upon signing. Monthly retainer invoiced on the 1st, payable within 15 days. Production invoiced upon delivery of each initiative's output.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 GOVERNANCE -->
+<section class="section" id="governance">
+  <div class="container">
+    <div class="section-num">Section 18</div>
+    <h2 class="section-title">Governance, Reporting & Terms</h2>
+    <div class="divider"></div>
+    <div class="section-body">
+      <p>We don't operate as a remote vendor. We build a dedicated team that becomes an extension of your team, embedded in your rhythm, living with your brand daily.</p>
+
+      <div class="gov-grid">
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#128101;</div>
+          <div>
+            <h4>Dedicated Team</h4>
+            <p>Named account manager, strategist & creative lead — exclusively assigned to PoN.</p>
+          </div>
+        </div>
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#128200;</div>
+          <div>
+            <h4>Monthly Report</h4>
+            <p>By the 5th of each month, with AI insights from People of Data.</p>
+          </div>
+        </div>
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#128222;</div>
+          <div>
+            <h4>Bi-Weekly Calls</h4>
+            <p>Scheduled coordination with PoN Director for alignment and approvals.</p>
+          </div>
+        </div>
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#128197;</div>
+          <div>
+            <h4>Content Calendar</h4>
+            <p>Submitted 2 weeks in advance for review.</p>
+          </div>
+        </div>
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#128269;</div>
+          <div>
+            <h4>Quarterly Strategy Review</h4>
+            <p>Deep-dive optimization with full performance data and initiative audit.</p>
+          </div>
+        </div>
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#127912;</div>
+          <div>
+            <h4>Brand Compliance</h4>
+            <p>All content adheres to PoN Masterbrand guidelines.</p>
+          </div>
+        </div>
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#128274;</div>
+          <div>
+            <h4>Rights & IP</h4>
+            <p>All social media content becomes PoN property upon payment.</p>
+          </div>
+        </div>
+        <div class="gov-card">
+          <div class="gov-icon gov-icon-orange">&#128196;</div>
+          <div>
+            <h4>Termination</h4>
+            <p>60-day written notice by either party after initial 6-month commitment.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Reporting Cadence</h3>
+      <div class="report-timeline">
+        <div class="report-step">
+          <div class="freq-label">Weekly</div>
+          <div class="freq-name">Performance Dashboard</div>
+          <div class="freq-desc">Key metrics snapshot, top content, engagement trends</div>
+        </div>
+        <div class="report-step">
+          <div class="freq-label">Monthly</div>
+          <div class="freq-name">Full Analytics Report</div>
+          <div class="freq-desc">All KPIs, AI insights, competitor analysis, recommendations</div>
+        </div>
+        <div class="report-step">
+          <div class="freq-label">Quarterly</div>
+          <div class="freq-name">Strategy Review</div>
+          <div class="freq-desc">Initiative performance, strategy updates, next quarter plan & budget</div>
+        </div>
+        <div class="report-step">
+          <div class="freq-label">Annually</div>
+          <div class="freq-name">Impact Report</div>
+          <div class="freq-desc">Year in review, ROI analysis, ecosystem impact, Year 2 plan</div>
+        </div>
+      </div>
+
+      <h3>Next Steps</h3>
+      <div class="next-steps-flow">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <h4>Proposal review & alignment meeting</h4>
+          </div>
+          <div class="step-time">Week 1</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <h4>Contract signing & onboarding fee</h4>
+          </div>
+          <div class="step-time">Week 2</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <h4>Brand immersion, stakeholder interviews, strategy workshop</h4>
+          </div>
+          <div class="step-time">Week 2-3</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-info">
+            <h4>Strategic plan & initiative prioritization delivered</h4>
+            <p>Including production quotes</p>
+          </div>
+          <div class="step-time">Week 4</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-info">
+            <h4>Content production begins + PoN launch campaign kicks off</h4>
+          </div>
+          <div class="step-time">Month 2</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 CLOSING -->
+<section class="closing" id="closing">
+  <div class="container">
+    <h2>Let's Build This Together</h2>
+    <p>People of Now is more than a rebrand. It's the birth of a movement that positions Egypt's entrepreneurship ecosystem on the global stage.</p>
+    <p>What we've presented is not a content calendar. It's a <strong style="color:var(--orange);">movement-building playbook</strong> with 10 signature initiatives, a structured network activation engine, a full launch campaign, and AI-powered intelligence that no other partner can offer.</p>
+    <p>We don't want to manage your social media. We want to build the most influential entrepreneurship media platform in the MENA region. And we believe People of Now is the vehicle to do it.</p>
+
+    <div class="signature">
+      <div class="sig-name">Magdi Moussa</div>
+      <div class="sig-role">Founder & Creative Director, Skew People</div>
+      <div class="sig-role">Co-Founder, People of Data</div>
+      <div class="sig-role">Forbes Middle East 30 Under 30</div>
+      <a href="mailto:magdi@immrsvstudios.com" class="sig-email">magdi@immrsvstudios.com</a>
+    </div>
+
+    <div class="tagline">SEEN. HEARD. SKEWED.</div>
+    <p style="font-size: 0.75rem; color: rgba(255,255,255,0.2); margin-top: 1.5rem;">This proposal is confidential and intended solely for People of Now / Egypt Entrepreneurs Awards evaluation.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>CONFIDENTIAL &middot; Skew People x People of Now &middot; 2025</p>
+</footer>
+
+<script>
+(function() {
+  // ── 1. SCROLL-REVEAL ANIMATIONS ──
+  const revealCSS = document.createElement('style');
+  revealCSS.textContent = `
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+    .stagger > * { opacity: 0; transform: translateY(25px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .stagger.visible > * { opacity: 1; transform: translateY(0); }
+    .stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+    .stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+    .stagger.visible > *:nth-child(3) { transition-delay: 0.2s; }
+    .stagger.visible > *:nth-child(4) { transition-delay: 0.3s; }
+    .stagger.visible > *:nth-child(5) { transition-delay: 0.4s; }
+    .stagger.visible > *:nth-child(6) { transition-delay: 0.5s; }
+    .stagger.visible > *:nth-child(7) { transition-delay: 0.6s; }
+    .stagger.visible > *:nth-child(8) { transition-delay: 0.7s; }
+    .stagger.visible > *:nth-child(9) { transition-delay: 0.8s; }
+    .stagger.visible > *:nth-child(10) { transition-delay: 0.9s; }
+
+    /* Nav hide/show on scroll */
+    .nav.nav-hidden { transform: translateY(-100%); }
+
+    /* Active nav link */
+    .nav-links a.active { color: var(--orange) !important; }
+
+    /* Smooth progress bar */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #E84A27, #FF6B47); z-index: 200; transition: width 0.1s; width: 0%; }
+
+    /* Counter animation */
+    .count-up { display: inline-block; }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px;
+      background: #E84A27; color: white; border: none; border-radius: 50%; cursor: pointer;
+      font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(20px); transition: opacity 0.3s, transform 0.3s;
+      z-index: 150; box-shadow: 0 4px 15px rgba(232,74,39,0.3);
+    }
+    .back-to-top.show { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: #FF6B47; transform: translateY(-2px); }
+
+    /* TOC hover effect */
+    .toc-item { transition: color 0.2s, padding-left 0.3s, background 0.2s; border-radius: 6px; padding-left: 0.5rem; padding-right: 0.5rem; }
+    .toc-item:hover { padding-left: 1.2rem; background: rgba(232,74,39,0.04); }
+
+    /* Initiative card expand */
+    .initiative-card { cursor: pointer; transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s; }
+    .initiative-card:hover { border-color: #E84A27; box-shadow: 0 6px 24px rgba(232,74,39,0.1); transform: translateX(4px); }
+    .initiative-card .details { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; opacity: 0; }
+    .initiative-card.expanded .details { max-height: 200px; opacity: 1; }
+    .initiative-card .expand-hint { font-size: 0.7rem; color: #999; margin-top: 0.5rem; transition: color 0.2s; }
+    .initiative-card:hover .expand-hint { color: #E84A27; }
+  `;
+  document.head.appendChild(revealCSS);
+
+  // ── 2. PROGRESS BAR ──
+  const progressBar = document.createElement('div');
+  progressBar.className = 'progress-bar';
+  document.body.prepend(progressBar);
+
+  // ── 3. BACK TO TOP BUTTON ──
+  const btn = document.createElement('button');
+  btn.className = 'back-to-top';
+  btn.innerHTML = '&#8593;';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.body.appendChild(btn);
+
+  // ── 4. ADD REVEAL CLASSES ──
+  document.querySelectorAll('.section-num, .section-title, .section-subtitle, .divider').forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.card-grid, .ai-grid, .gov-grid, .kpi-grid, .engine-stats, .tier-row').forEach(el => el.classList.add('stagger'));
+  document.querySelectorAll('.card, .ai-card, .gov-card, .kpi-card, .tier-card, .engine-stat').forEach(el => el.classList.add('reveal-scale'));
+  document.querySelectorAll('.table-wrap').forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.classList.add(i % 2 === 0 ? 'reveal-left' : 'reveal-right');
+  });
+  document.querySelectorAll('.initiative-card').forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.report-timeline').forEach(el => el.classList.add('stagger'));
+  document.querySelectorAll('.next-steps-flow').forEach(el => el.classList.add('stagger'));
+  document.querySelectorAll('.step-item, .report-step').forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('blockquote').forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.engine-hub').forEach(el => el.classList.add('reveal-scale'));
+
+  // ── 5. INITIATIVE EXPAND/COLLAPSE ──
+  document.querySelectorAll('.initiative-card').forEach(card => {
+    const hint = document.createElement('div');
+    hint.className = 'expand-hint';
+    hint.textContent = 'Click to expand';
+    card.appendChild(hint);
+    card.addEventListener('click', () => {
+      const wasExpanded = card.classList.contains('expanded');
+      card.classList.toggle('expanded');
+      hint.textContent = wasExpanded ? 'Click to expand' : 'Click to collapse';
+    });
+  });
+
+  // ── 6. COUNTER ANIMATION ──
+  function animateCounter(el) {
+    const text = el.textContent.trim();
+    const match = text.match(/^([\d,]+)/);
+    if (!match) return;
+    const target = parseInt(match[1].replace(/,/g, ''), 10);
+    if (isNaN(target) || target === 0) return;
+    const suffix = text.replace(match[1], '');
+    const duration = 1500;
+    const start = performance.now();
+    el.classList.add('count-up');
+    function tick(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(target * eased);
+      el.textContent = current.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString() + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ── 7. INTERSECTION OBSERVER ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Trigger counters for KPI/stat values
+        if (entry.target.classList.contains('reveal-scale') || entry.target.classList.contains('visible')) {
+          entry.target.querySelectorAll('.kpi-value, .stat-val, .tier-count').forEach(v => {
+            if (!v.dataset.counted) { v.dataset.counted = '1'; animateCounter(v); }
+          });
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger').forEach(el => observer.observe(el));
+
+  // ── 8. SCROLL HANDLERS ──
+  let lastScroll = 0;
+  const nav = document.querySelector('.nav');
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    // Progress bar
+    progressBar.style.width = (scrollY / docHeight * 100) + '%';
+
+    // Nav hide/show
+    if (scrollY > 100 && scrollY > lastScroll) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+    lastScroll = scrollY;
+
+    // Back-to-top
+    btn.classList.toggle('show', scrollY > 600);
+
+    // Active nav link
+    let currentSection = '';
+    sections.forEach(s => {
+      if (scrollY >= s.offsetTop - 200) currentSection = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + currentSection);
+    });
+  }, { passive: true });
+
+  // ── 9. SMOOTH SCROLL FOR NAV LINKS ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        const navH = nav.offsetHeight;
+        window.scrollTo({ top: target.offsetTop - navH - 10, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── 10. HERO PARALLAX ──
+  const hero = document.querySelector('.hero-content');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight) {
+      const offset = window.scrollY * 0.3;
+      hero.style.transform = 'translateY(' + offset + 'px)';
+      hero.style.opacity = 1 - (window.scrollY / window.innerHeight) * 0.6;
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
